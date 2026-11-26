@@ -13,8 +13,9 @@ export const productCharacteristicsCopywriterAgent = createGoogleAdaptiveAgent({
   description:
     'Technical copywriter for structuring and formatting single product technical characteristics HTML blocks',
   model: [
-    { model: 'google/gemini-3.6-flash', maxRetries: 0 },
+    { model: 'google/gemini-4-hydrogen', maxRetries: 0 },
     { model: 'google/gemini-3.8-flash', maxRetries: 0 },
+    { model: 'google/gemini-3.6-flash', maxRetries: 0 },
     // { model: 'google/gemini-3.5-flash-lite', maxRetries: 0 },
     // { model: 'google/gemini-3.1-flash-lite', maxRetries: 0 },
     // { model: 'google/gemini-3.5-flash', maxRetries: 0 },

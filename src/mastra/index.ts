@@ -87,6 +87,9 @@ export const mastra = new Mastra({
     htmlContentEdit,
     productCharacteristics,
   },
+  recovery: {
+    workflows: 'off',
+  },
   observability: new Observability({
     configs: {
       default: {
