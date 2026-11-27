@@ -24,6 +24,7 @@ import { htmlEditorAgent } from './agents/htmlEditorAgent'
 import { productCharacteristicsCopywriterAgent } from './agents/productCharacteristicsCopywriterAgent'
 import { productCharacteristicsJudgeAgent } from './agents/productCharacteristicsJudgeAgent'
 import { productCharacteristicsResearcherAgent } from './agents/productCharacteristicsResearcherAgent'
+import { productDescriptionCopywriterAgent } from './agents/productDescriptionCopywriterAgent'
 
 import { categoryDescription } from './workflows/categoryDescription'
 import { categoryDescriptionRevision } from './workflows/categoryDescriptionRevision'
@@ -38,6 +39,7 @@ import { testDocumentProductExtractorWorkflow } from './workflows/testDocumentPr
 import { testCategoryCharacteristicsWorkflow } from './workflows/testCategoryCharacteristicsWorkflow'
 import { htmlContentEdit } from './workflows/htmlContentEdit'
 import { productCharacteristics } from './workflows/productCharacteristics'
+import { productDescription } from './workflows/productDescription'
 
 export const mastra = new Mastra({
   server: {
@@ -64,6 +66,7 @@ export const mastra = new Mastra({
     productCharacteristicsCopywriterAgent,
     productCharacteristicsJudgeAgent,
     productCharacteristicsResearcherAgent,
+    productDescriptionCopywriterAgent,
   },
   tools: {
     tavilyExtraction,
@@ -86,6 +89,7 @@ export const mastra = new Mastra({
     testCategoryCharacteristicsWorkflow,
     htmlContentEdit,
     productCharacteristics,
+    productDescription,
   },
   recovery: {
     workflows: 'off',
