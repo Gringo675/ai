@@ -183,7 +183,11 @@ const validatorStep = createStep({
   inputSchema: storeSchema,
   outputSchema: storeSchema,
   execute: async ({ inputData }) => {
-    const result = validateProductCharacteristicsHtml(inputData.generatedCharacteristics, inputData.documents)
+    const result = validateProductCharacteristicsHtml(inputData.generatedCharacteristics, inputData.documents, {
+      productName: inputData.product.name,
+      brand: inputData.product.brand,
+      props: inputData.product.props,
+    })
 
     console.log(
       `[ProductCharacteristics][Validator] Result: ${result.verdict}${result.reason ? ` - ${result.reason}` : ''}`,

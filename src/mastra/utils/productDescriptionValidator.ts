@@ -1,6 +1,8 @@
 import { parseDocument, DomUtils } from 'htmlparser2'
 import { isTag, isText } from 'domhandler'
 import type { AnyNode, Element } from 'domhandler'
+import { findDisallowedLatinTokens } from './latinTextValidator'
+import type { LatinValidationContext } from './latinTextValidator'
 
 export interface ProductDescriptionValidationResult {
   verdict: 'PASS' | 'FAIL'
@@ -13,6 +15,8 @@ export interface ProductDescriptionDocumentInfo {
   docType: 'stnd' | 'rstr'
   year?: number | null
 }
+
+export type ProductDescriptionLatinContext = LatinValidationContext
 
 const ALLOWED_TAGS = new Set(['p', 'strong', 'em', 'ul', 'li'])
 
@@ -72,6 +76,7 @@ function collectElementsWithParents(
 export function validateProductDescriptionHtml(
   html: string,
   documents: ProductDescriptionDocumentInfo[] = [],
+  latinContext?: ProductDescriptionLatinContext,
 ): ProductDescriptionValidationResult {
   const errors: string[] = []
 
@@ -295,6 +300,14 @@ export function validateProductDescriptionHtml(
     if (pattern.test(plainText)) {
       errors.push(`Обнаружен запрещённый шаблон/штамп: «${label}»`)
     }
+  }
+
+  // 8. Проверка на посторонние английские/латинские слова
+  const disallowedLatin = findDisallowedLatinTokens(plainText, latinContext)
+  if (disallowedLatin.length > 0) {
+    errors.push(
+      `Обнаружены посторонние английские слова (${disallowedLatin.join(', ')}). Текст должен быть полностью на русском языке`,
+    )
   }
 
   return {

@@ -12,8 +12,8 @@ export const productDescriptionCopywriterAgent = createGoogleAdaptiveAgent({
   name: 'Product Description Copywriter Agent',
   description: 'SEO technical copywriter for generating clean HTML descriptions for individual measuring tool products',
   model: [
-    { model: 'google/gemini-4-hydrogen', maxRetries: 0 },
-    { model: 'google/gemini-3.8-flash', maxRetries: 0 },
+    // { model: 'google/gemini-4-hydrogen', maxRetries: 0 },
+    // { model: 'google/gemini-3.8-flash', maxRetries: 0 },
     { model: 'google/gemini-3.6-flash', maxRetries: 0 },
   ],
   instructions: () => {
@@ -23,7 +23,7 @@ export const productDescriptionCopywriterAgent = createGoogleAdaptiveAgent({
     providerOptions: {
       google: {
         thinkingConfig: {
-          thinkingLevel: 'high',
+          thinkingLevel: 'low',
         },
       },
     },

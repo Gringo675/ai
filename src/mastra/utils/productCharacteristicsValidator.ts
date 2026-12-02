@@ -1,5 +1,7 @@
 import { parseDocument, DomUtils } from 'htmlparser2'
 import type { Element } from 'domhandler'
+import { findDisallowedLatinTokens } from './latinTextValidator'
+import type { LatinValidationContext } from './latinTextValidator'
 
 export interface ValidationResult {
   verdict: 'PASS' | 'FAIL'
@@ -20,10 +22,12 @@ export interface DocumentInfo {
  * 1. Синтаксическую валидность HTML (парность тегов, корректность разметки, отсутствие markdown).
  * 2. Правила верстки (отсутствие caption и inline-стилей, наличие thead/tbody, scope="col", классы ta-start/ta-end).
  * 3. Порядок документов и корректность ссылок на нормативные файлы.
+ * 4. Отсутствие посторонних английских слов.
  */
 export function validateProductCharacteristicsHtml(
   html: string,
   documents: DocumentInfo[] = [],
+  latinContext?: LatinValidationContext,
 ): ValidationResult {
   if (!html || typeof html !== 'string' || !html.trim()) {
     return {
@@ -224,6 +228,16 @@ export function validateProductCharacteristicsHtml(
         verdict: 'FAIL',
         reason: `Обнаружена ссылка на неподтвержденный документ (${href}). Разрешены только ссылки на официально переданные документы товара`,
       }
+    }
+  }
+
+  // 8. Проверка на посторонние английские/латинские слова в текстовом содержимом
+  const plainText = DomUtils.textContent(dom).replace(/\s+/g, ' ').trim()
+  const disallowedLatin = findDisallowedLatinTokens(plainText, latinContext)
+  if (disallowedLatin.length > 0) {
+    return {
+      verdict: 'FAIL',
+      reason: `Обнаружены посторонние английские слова (${disallowedLatin.join(', ')}). Все характеристики должны быть полностью на русском языке`,
     }
   }
 
