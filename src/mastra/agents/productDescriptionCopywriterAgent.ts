@@ -13,8 +13,8 @@ export const productDescriptionCopywriterAgent = createGoogleAdaptiveAgent({
   description: 'SEO technical copywriter for generating clean HTML descriptions for individual measuring tool products',
   model: [
     // { model: 'google/gemini-4-hydrogen', maxRetries: 0 },
-    // { model: 'google/gemini-3.8-flash', maxRetries: 0 },
-    { model: 'google/gemini-3.6-flash', maxRetries: 0 },
+    { model: 'google/gemini-3.8-flash', maxRetries: 0 },
+    // { model: 'google/gemini-3.6-flash', maxRetries: 0 },
   ],
   instructions: () => {
     return [getPrompt('productDescriptionCopywriter.md'), getPrompt('productDescriptionPolicy.md')].join('\n\n---\n\n')
